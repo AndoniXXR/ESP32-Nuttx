@@ -1,0 +1,33 @@
+# IDE
+.vscode/
+
+# Python
+*.py
+venv/
+__pycache__/
+*.pyc
+
+# Documentation
+*.pdf
+*.md
+!README.md
+
+# LaTeX
+*.tex
+*.aux
+*.log
+
+# Images
+lab01_images/
+pdf_images/
+
+# Toolchain (too large for GitHub)
+toolchain/*.tar.xz
+toolchain/*.tar.gz
+
+# Build artifacts (keep compiled PC binaries)
+*.o
+*.a
+nuttx/nuttx
+nuttx/nuttx.bin
+nuttx/nuttx.hex

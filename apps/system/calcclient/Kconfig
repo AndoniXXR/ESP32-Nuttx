@@ -1,0 +1,30 @@
+#
+# For a description of the syntax of this configuration file,
+# see the file kconfig-language.txt in the NuttX tools repository.
+#
+
+config SYSTEM_CALCCLIENT
+	tristate "Calculator Client"
+	default n
+	depends on NET && (NET_TCP || NET_UDP)
+	---help---
+		Enable the Calculator Client
+
+if SYSTEM_CALCCLIENT
+
+config SYSTEM_CALCCLIENT_PROGNAME
+	string "Program name"
+	default "calcclient"
+	---help---
+		This is the name of the program that will be used when the NSH ELF
+		program is installed.
+
+config SYSTEM_CALCCLIENT_PRIORITY
+	int "Calculator Client task priority"
+	default 100
+
+config SYSTEM_CALCCLIENT_STACKSIZE
+	int "Calculator Client stack size"
+	default DEFAULT_TASK_STACKSIZE
+
+endif

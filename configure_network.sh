@@ -1,0 +1,52 @@
+#!/bin/bash
+
+cd /home/andoni/Escritorio/nuttx_esp/nuttx
+
+# Agregar configuraciones de red y apps
+cat >> .config << 'EOF'
+
+# Ethernet configuration
+CONFIG_ESP32_EMAC=y
+CONFIG_ESP32_ETH_NRXDESC=9
+CONFIG_ESP32_ETH_NTXDESC=8
+CONFIG_ESP32_ETH_MDCPIN=23
+CONFIG_ESP32_ETH_MDIOPIN=18
+CONFIG_ESP32_ETH_ENABLE_PHY_RSTPIN=y
+CONFIG_ESP32_ETH_PHY_RSTPIN=16
+CONFIG_ESP32_ETH_PHY_ADDR=1
+
+# Network stack
+CONFIG_NET=y
+CONFIG_NET_TCP=y
+CONFIG_NET_UDP=y
+CONFIG_NET_ICMP_SOCKET=y
+CONFIG_NETDEV_PHY_IOCTL=y
+CONFIG_NET_UDP_BINDTODEVICE=y
+CONFIG_NET_SOCKOPTS=y
+
+# DHCP and DNS
+CONFIG_NETUTILS_DHCPC=y
+CONFIG_NSH_DHCPC=y
+CONFIG_NSH_NETINIT=y
+CONFIG_NETDB_DNSCLIENT=y
+CONFIG_NETDB_DNSSERVER_NAMESERVERS=1
+
+# Network utilities
+CONFIG_SYSTEM_PING=y
+
+# Work queues for Ethernet driver
+CONFIG_SCHED_HPWORK=y
+CONFIG_SCHED_LPWORK=y
+
+# Calculator apps
+CONFIG_SYSTEM_CALCSERVER=y
+CONFIG_SYSTEM_CALCCLIENT=y
+
+# Ignore chip revision check
+CONFIG_ESP32_IGNORE_CHIP_REVISION_CHECK=y
+EOF
+
+# Regenerar configuración
+make olddefconfig
+
+echo "Configuración aplicada correctamente"
